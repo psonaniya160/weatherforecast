@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Weather App</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="graph.css">
+
+</head>
+
+<body>
+
+<!-------------------------------- NAVBAR -------------------------------->
+
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
+
+<div class="container-fluid">
+
+<a class="navbar-brand" href="#">Weather App</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+<div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+<li class="nav-item">
+<a class="nav-link active">Home</a>
+</li>
+
+<li class="nav-item dropdown">
+
+<a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+Cities
+</a>
+
+<ul class="dropdown-menu">
+
+<li>
+<a class="dropdown-item" onclick="getCityWeather('Indore')">Indore</a>
+</li>
+
+<li>
+<a class="dropdown-item" onclick="getCityWeather('Mumbai')">Mumbai</a>
+</li>
+
+<li>
+<a class="dropdown-item" onclick="getCityWeather('Delhi')">Delhi</a>
+</li>
+
+</ul>
+
+</li>
+
+</ul>
+
+<form class="d-flex" onsubmit="event.preventDefault(); getWeather();">
+
+<input id="searchCity" class="form-control me-2" type="search" placeholder="Search city">
+
+<button class="btn btn-outline-success" type="submit">
+Search
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</nav>
+
+<h1 class="heading">🌤️ Weather Forecast</h1>
+<div class="text-center mt-3">
+<h4 id="dateTime"></h4>
+</div>
+
+<!-------------------------------- WEATHER CARDS -------------------------------->
+
+<div class="container mt-5">
+
+<div class="row row-cols-1 row-cols-md-3 mb-3 text-center">
+
+<!-- SEARCHED CITY -->
+
+<div class="col">
+
+<div class="card mb-4 rounded-3 shadow-sm">
+
+<div class="card-header py-3">
+<h4>City</h4>
+</div>
+
+<div class="card-body">
+
+<h1>
+<span id="cityName">Search City</span>
+</h1>
+
+<ul class="list-unstyled mt-3 mb-4">
+
+<li>Temperature: <span id="temp">--</span> °C</li>
+
+<li>Feels Like: <span id="feels">--</span> °C</li>
+
+<li>Humidity: <span id="humidity">--</span> %</li>
+
+<li>Wind Speed: <span id="wind">--</span> km/h</li>
+
+</ul>
+
+<button onclick="getWeather()" class="w-100 btn btn-lg btn-outline-primary">
+Search Weather
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DELHI CARD -->
+
+<div class="col">
+
+<div class="card mb-4 rounded-3 shadow-sm">
+
+<div class="card-header py-3">
+<h4>Delhi</h4>
+</div>
+
+<div class="card-body">
+
+<h1>
+<span id="delhiTemp">--</span> °C
+</h1>
+
+<ul class="list-unstyled mt-3 mb-4">
+
+<li>Humidity: <span id="delhiHumidity">--</span> %</li>
+
+<li>Wind: <span id="delhiWind">--</span> km/h</li>
+
+<li>Pressure: <span id="delhiPressure">--</span> hPa</li>
+
+<li>Condition: <span id="delhiWeather">--</span></li>
+
+</ul>
+
+<button onclick="getCityWeather('Delhi')" class="w-100 btn btn-lg btn-primary">
+Check Delhi
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- MUMBAI CARD -->
+
+<div class="col">
+
+<div class="card mb-4 rounded-3 shadow-sm border-primary">
+
+<div class="card-header py-3 text-bg-primary">
+<h4>Mumbai</h4>
+</div>
+
+<div class="card-body">
+
+<h1>
+<span id="mumbaiTemp">--</span> °C
+</h1>
+
+<ul class="list-unstyled mt-3 mb-4">
+
+<li>Humidity: <span id="mumbaiHumidity">--</span> %</li>
+
+<li>Wind: <span id="mumbaiWind">--</span> km/h</li>
+
+<li>Pressure: <span id="mumbaiPressure">--</span> hPa</li>
+
+<li>Condition: <span id="mumbaiWeather">--</span></li>
+
+</ul>
+
+<button onclick="getCityWeather('Mumbai')" class="w-100 btn btn-lg btn-primary">
+Check Mumbai
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-------------------------------- WEATHER GRAPH -------------------------------->
+
+<h2 style="text-align:center;">Weather Analytics</h2>
+
+<div style="width:80%; margin:auto;">
+
+<canvas id="weatherChart"></canvas>
+
+</div>
+
+<!-------------------------------- SCRIPTS -------------------------------->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="script.js"></script>
+
+<script src="graph.js"></script>
+
+</body>
+
+</html>
